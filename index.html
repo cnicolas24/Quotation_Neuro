@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroProfile — Cotation Neuropsychologique</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="lib/chart.umd.min.js"></script>
+    <script src="lib/docx.umd.min.js"></script>
+    <script src="lib/FileSaver.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>NeuroProfile</h1>
+        <p class="subtitle">Cotation neuropsychologique pédiatrique</p>
+    </header>
+
+    <main>
+        <!-- Patient Info -->
+        <section id="patient-section" class="card">
+            <h2>Informations du patient</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="patient-name">Nom et prénom</label>
+                    <input type="text" id="patient-name" placeholder="Nom Prénom">
+                </div>
+                <div class="form-group">
+                    <label for="patient-dob">Date de naissance</label>
+                    <input type="date" id="patient-dob">
+                </div>
+                <div class="form-group">
+                    <label for="patient-age">Âge au moment du bilan</label>
+                    <input type="text" id="patient-age" placeholder="Ex: 8 ans 3 mois">
+                </div>
+                <div class="form-group">
+                    <label for="eval-date">Date d'évaluation</label>
+                    <input type="date" id="eval-date">
+                </div>
+                <div class="form-group">
+                    <label for="referral-reason">Motif de consultation</label>
+                    <select id="referral-reason">
+                        <option value="">— Sélectionner —</option>
+                        <option value="tdah">Suspicion de TDA/H</option>
+                        <option value="troubles-apprentissage">Troubles des apprentissages</option>
+                        <option value="hpi">Haut potentiel intellectuel</option>
+                        <option value="retard-developpement">Retard de développement</option>
+                        <option value="tsa">Trouble du spectre autistique</option>
+                        <option value="bilan-complet">Bilan neuropsychologique complet</option>
+                        <option value="reevaluation">Réévaluation</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="referral-by">Adressé par</label>
+                    <input type="text" id="referral-by" placeholder="Dr. ...">
+                </div>
+            </div>
+        </section>
+
+        <!-- Battery Selection -->
+        <section id="battery-section" class="card">
+            <h2>Batterie de tests</h2>
+            <div class="battery-templates">
+                <button class="btn-template active" data-template="wisc5">WISC-V seul</button>
+                <button class="btn-template" data-template="tdah">Bilan TDA/H</button>
+                <button class="btn-template" data-template="complet">Bilan complet</button>
+                <button class="btn-template" data-template="custom">Personnalisé</button>
+            </div>
+            <p class="template-desc" id="template-desc">WISC-V : 10 subtests principaux, 5 indices, QIT et IAG</p>
+        </section>
+
+        <!-- WISC-V Score Entry -->
+        <section id="wisc5-section" class="card">
+            <h2>WISC-V — Scores</h2>
+
+            <div class="scores-container">
+                <!-- Subtests -->
+                <div class="score-group">
+                    <h3>Subtests (notes standard, M=10, ET=3)</h3>
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Subtest</th>
+                                <th>Abrév.</th>
+                                <th>Indice</th>
+                                <th>Note standard</th>
+                                <th>Rang percentile</th>
+                                <th>Qualificatif</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subtests-body">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Indices -->
+                <div class="score-group">
+                    <h3>Indices composites (M=100, ET=15)</h3>
+                    <table class="score-table">
+                        <thead>
+                            <tr>
+                                <th>Indice</th>
+                                <th>Abrév.</th>
+                                <th>Score composite</th>
+                                <th>Intervalle de confiance (95%)</th>
+                                <th>Rang percentile</th>
+                                <th>Qualificatif</th>
+                            </tr>
+                        </thead>
+                        <tbody id="indices-body">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="btn-analyze">Analyser le profil</button>
+        </section>
+
+        <!-- Visual Profile -->
+        <section id="profile-section" class="card hidden">
+            <h2>Profil cognitif</h2>
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <h3>Indices composites</h3>
+                    <canvas id="chart-indices"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Profil des subtests</h3>
+                    <canvas id="chart-subtests"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Discrepancy Analysis -->
+        <section id="discrepancy-section" class="card hidden">
+            <h2>Analyse des écarts</h2>
+            <div id="discrepancy-results"></div>
+        </section>
+
+        <!-- AI Interpretation -->
+        <section id="interpretation-section" class="card hidden">
+            <h2>Interprétation assistée</h2>
+            <p class="info-note">Ces suggestions sont générées automatiquement à partir du profil de scores. Elles doivent être révisées et adaptées selon votre jugement clinique.</p>
+            <div id="interpretation-draft" contenteditable="true"></div>
+        </section>
+
+        <!-- Export -->
+        <section id="export-section" class="card hidden">
+            <h2>Export</h2>
+            <div class="export-buttons">
+                <button class="btn-primary" id="btn-export-word">Exporter en Word (.docx)</button>
+                <button class="btn-secondary" id="btn-export-pdf">Exporter en PDF</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>NeuroProfile v0.1 — Prototype</p>
+    </footer>
+
+    <script src="js/wisc5.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/interpretation.js"></script>
+    <script src="js/export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

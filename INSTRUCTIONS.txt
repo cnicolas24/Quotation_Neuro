@@ -1,0 +1,151 @@
+================================================================
+   NeuroProfile v0.1 — Cotation neuropsychologique pediatrique
+================================================================
+
+Bonjour,
+
+Vous trouverez ci-joint l'application NeuroProfile, un outil
+de cotation et de visualisation des resultats du WISC-V.
+
+================================================================
+  INSTALLATION (5 minutes)
+================================================================
+
+L'application fonctionne entierement dans votre navigateur web.
+Aucune installation de logiciel n'est necessaire.
+
+ETAPE 1 : Decompresser le fichier ZIP
+--------------------------------------
+- Double-cliquez sur le fichier "NeuroProfile.zip"
+- Un dossier "NeuroProfile" sera cree automatiquement
+- Placez ce dossier ou vous le souhaitez
+  (ex: Bureau, Documents, ou un dossier de travail)
+
+ETAPE 2 : Ouvrir l'application
+-------------------------------
+- Ouvrez le dossier "NeuroProfile"
+- Double-cliquez sur le fichier "index.html"
+- L'application s'ouvre dans votre navigateur (Chrome, Safari, Firefox)
+
+C'est tout ! Aucun serveur, aucun compte, aucune connexion
+internet n'est necessaire.
+
+IMPORTANT : Ne deplacez pas les fichiers individuellement.
+Gardez toujours le dossier complet intact (avec les
+sous-dossiers css/, js/ et lib/).
+
+================================================================
+  UTILISATION
+================================================================
+
+1. INFORMATIONS DU PATIENT
+---------------------------
+- Remplissez le nom, la date de naissance et la date d'evaluation
+- L'age est calcule automatiquement
+- Selectionnez le motif de consultation dans la liste
+
+2. SAISIE DES SCORES (WISC-V)
+------------------------------
+- Entrez les notes standard des 10 subtests (echelle 1-19)
+  Les subtests sont regroupes par indice (ICV, IVS, IRF, IMT, IVT)
+- Entrez les scores composites des 5 indices + QIT + IAG (echelle 40-160)
+- Le percentile et le qualificatif s'affichent automatiquement
+  a chaque saisie
+
+  Rappel des qualificatifs :
+  - Subtests : 1-3 Tres faible | 4-6 Faible | 7-8 Moyen faible
+                9-11 Moyen | 12-13 Eleve | 14+ Tres eleve
+  - Indices :  <70 Tres faible | 70-79 Limite | 80-89 Moyen faible
+               90-109 Moyen | 110-119 Moyen fort | 120-129 Superieur
+               130+ Tres superieur
+
+3. ANALYSER LE PROFIL
+---------------------
+- Cliquez sur le bouton bleu "Analyser le profil"
+- Quatre sections apparaissent :
+
+  a) PROFIL COGNITIF : deux graphiques
+     - Barres des indices composites (avec zones normatives)
+     - Barres des subtests (avec zones normatives)
+
+  b) ANALYSE DES ECARTS : detection automatique des ecarts
+     - Rouge = ecart significatif (rare, >= 23 pts)
+     - Orange = ecart notable (>= 15 pts)
+     - Bleu = information
+     - Vert = pas d'ecart significatif
+     - Detection de l'heterogeneite intra-indice (>= 5 pts entre subtests)
+
+  c) INTERPRETATION ASSISTEE : texte clinique genere automatiquement
+     - Fonctionnement intellectuel global (QIT, IAG, homogeneite)
+     - Analyse par domaine (chaque indice avec ses subtests)
+     - Profil inter-indices (dissociations)
+     - Hypotheses cliniques (profil TDA/H, lenteur, HPI, etc.)
+
+     /!\ Ce texte est un brouillon. Vous pouvez le modifier
+     directement dans la zone de texte avant l'export.
+     Cliquez dans la zone et editez comme dans un traitement
+     de texte.
+
+4. EXPORTER LE RAPPORT
+-----------------------
+  a) Export Word (.docx) :
+     - Cliquez sur "Exporter en Word"
+     - Un fichier .docx est telecharge avec :
+       * Informations du patient
+       * Tableau des subtests
+       * Tableau des indices
+       * Graphiques du profil cognitif
+       * Texte d'interpretation
+     - Ouvrez-le dans Word pour completer votre rapport
+       (anamnese, discussion, conclusion)
+
+  b) Export PDF :
+     - Cliquez sur "Exporter en PDF"
+     - Utilisez la boite de dialogue d'impression
+     - Selectionnez "Enregistrer en PDF" comme destination
+
+================================================================
+  REMARQUES IMPORTANTES
+================================================================
+
+- Les scores doivent etre saisis MANUELLEMENT a partir de
+  vos cotations (Q-global, tables du manuel, etc.)
+  L'application ne convertit pas les notes brutes en notes
+  standard.
+
+- Les interpretations generees sont des suggestions basees
+  sur les patterns de scores. Elles doivent TOUJOURS etre
+  revisees et adaptees selon votre jugement clinique.
+
+- Les intervalles de confiance sont des approximations
+  (SEM moyen de 4.5 points). Consultez le manuel pour
+  les valeurs exactes par indice et par age.
+
+- Vos donnees restent ENTIEREMENT sur votre ordinateur.
+  Rien n'est envoye sur internet. Aucune donnee n'est
+  stockee entre les sessions (rafraichir la page = tout
+  effacer).
+
+================================================================
+  CONFIGURATION REQUISE
+================================================================
+
+- Navigateur web moderne :
+  * Google Chrome (recommande)
+  * Mozilla Firefox
+  * Safari
+  * Microsoft Edge
+- Aucune connexion internet necessaire
+- Fonctionne sur Mac, Windows et Linux
+
+================================================================
+  SUPPORT
+================================================================
+
+En cas de probleme ou pour toute suggestion d'amelioration,
+contactez : [votre email ici]
+
+Version : 0.1 (prototype)
+Date : Avril 2026
+
+================================================================

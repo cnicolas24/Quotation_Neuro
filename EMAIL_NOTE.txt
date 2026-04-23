@@ -1,0 +1,28 @@
+Objet : NeuroProfile — Outil de cotation WISC-V (prototype)
+
+Bonjour,
+
+Je vous transmets en piece jointe NeuroProfile, un outil de
+cotation et de visualisation des resultats du WISC-V que j'ai
+developpe pour faciliter notre travail d'interpretation.
+
+En bref :
+- Saisie des notes standard et scores composites du WISC-V
+- Profil cognitif visuel (graphiques avec zones normatives)
+- Detection automatique des ecarts significatifs entre indices
+- Generation d'un brouillon d'interpretation en francais
+- Export en Word pour integrer dans vos rapports
+
+Pour l'utiliser :
+1. Dezippez le fichier "NeuroProfile.zip"
+2. Ouvrez "index.html" dans votre navigateur (Chrome de preference)
+3. C'est tout — pas d'installation, pas de compte, pas d'internet
+
+Vos donnees restent entierement sur votre ordinateur.
+Un fichier INSTRUCTIONS.txt detaille est inclus dans le dossier.
+
+C'est un prototype (v0.1) — vos retours sont les bienvenus
+pour l'ameliorer !
+
+Cordialement,
+[Votre nom]
